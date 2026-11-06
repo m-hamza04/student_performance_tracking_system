@@ -47,7 +47,6 @@
                 <ComboBox fx:id="selectionComboBox" promptText="Select Target" prefWidth="250.0" />
 
                 <Button text="Generate Report" onAction="#handleGenerate" styleClass="primary-button" />
-                <Button text="Export to CSV" onAction="#handleExportCsv" styleClass="success-button" />
             </HBox>
 
             <!-- Dynamic Report Table -->

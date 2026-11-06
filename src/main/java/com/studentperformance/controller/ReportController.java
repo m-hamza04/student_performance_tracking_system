@@ -6,7 +6,6 @@ import com.studentperformance.model.User;
 import com.studentperformance.service.CourseService;
 import com.studentperformance.service.ReportService;
 import com.studentperformance.service.StudentService;
-import com.studentperformance.util.CsvExporter;
 import com.studentperformance.util.SceneNavigator;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
@@ -19,17 +18,14 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.stage.FileChooser;
 import javafx.util.Callback;
 import javafx.util.StringConverter;
 
-import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Controller for generating and exporting performance reports.
+ * Controller for viewing performance reports (view-only).
  * Layer: Controller
  */
 public class ReportController {
@@ -181,29 +177,6 @@ public class ReportController {
         }
 
         reportTable.setItems(dataRows);
-    }
-
-    @FXML
-    private void handleExportCsv() {
-        if (currentReportData == null || currentReportData.size() <= 1) {
-            showAlert(AlertType.WARNING, "No Data", "Please generate a report first before exporting.");
-            return;
-        }
-
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Save Report CSV");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV Files (*.csv)", "*.csv"));
-        fileChooser.setInitialFileName("performance_report.csv");
-
-        File file = fileChooser.showSaveDialog(SceneNavigator.getStage());
-        if (file != null) {
-            try {
-                CsvExporter.exportToCsv(currentReportData, file.getAbsolutePath());
-                showAlert(AlertType.INFORMATION, "Export Succeeded", "Report successfully exported to:\n" + file.getAbsolutePath());
-            } catch (IOException e) {
-                showAlert(AlertType.ERROR, "Export Failed", "Error saving CSV file: " + e.getMessage());
-            }
-        }
     }
 
     private void showAlert(AlertType type, String title, String message) {
